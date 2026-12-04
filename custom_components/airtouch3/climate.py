@@ -66,7 +66,7 @@ async def async_setup_entry(
 class AirTouch3AcClimate(AirTouch3AcEntity, ClimateEntity):
     """The ducted AC unit: power, mode, fan speed and setpoint."""
 
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = TEMP_STEP
     _attr_min_temp = MIN_TEMP
     _attr_max_temp = MAX_TEMP
@@ -102,11 +102,11 @@ class AirTouch3AcClimate(AirTouch3AcEntity, ClimateEntity):
         return ACTION_FOR_MODE.get(self.ac.mode, HVACAction.IDLE)
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return float(self.ac.room_temp)
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return float(self.ac.setpoint) if self.ac.setpoint else None
 
     @property
@@ -163,7 +163,7 @@ class AirTouch3ZoneClimate(AirTouch3ZoneEntity, ClimateEntity):
     """
 
     _attr_name = None  # entity takes the zone (device) name, e.g. climate.family
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = TEMP_STEP
     _attr_min_temp = MIN_TEMP
     _attr_max_temp = MAX_TEMP
@@ -201,12 +201,12 @@ class AirTouch3ZoneClimate(AirTouch3ZoneEntity, ClimateEntity):
         return features
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         temp, _, _ = zone_temperature(self.coordinator.data, self.zone_number)
         return float(temp) if temp is not None else None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         zone = self.zone
         if zone.has_sensor and zone.temperature_control and zone.setpoint is not None:
             return float(zone.setpoint)

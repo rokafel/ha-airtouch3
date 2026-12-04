@@ -81,7 +81,6 @@ class AirTouch3ZoneEntity(AirTouch3Entity):
             name=data.zones[zone_number].name.title(),
             manufacturer="Polyaire",
             model="AirTouch 3 Zone",
-            via_device=(DOMAIN, data.device_id),
         )
 
     @property

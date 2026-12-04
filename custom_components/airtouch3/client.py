@@ -493,7 +493,7 @@ class AirTouch3Client:
         device_id = "".join(str(data[i] & 0x0F) for i in range(const.OFFSET_DEVICE_ID, const.OFFSET_DEVICE_ID + 8))
         system_name = bytes(
             data[const.OFFSET_SYSTEM_NAME : const.OFFSET_SYSTEM_NAME + const.STATE_SYSTEM_NAME_LENGTH]
-        ).decode("ascii", errors="ignore").strip()
+        ).decode("ascii", errors="ignore").replace("\x00", " ").strip()
         zone_count = data[352]
         is_dual_ducted = bool(data[353] & 0x01)
 
@@ -537,7 +537,7 @@ class AirTouch3Client:
             name_start = const.OFFSET_AC_NAMES + (ac_num * const.STATE_AC_NAME_LENGTH)
             name = bytes(
                 data[name_start : name_start + const.STATE_AC_NAME_LENGTH]
-            ).decode("ascii", errors="ignore").strip()
+            ).decode("ascii", errors="ignore").replace("\x00", " ").strip()
 
             control_mode = self._derive_control_mode(unit_id, brand_id)
 
@@ -568,7 +568,7 @@ class AirTouch3Client:
             name_start = const.OFFSET_ZONE_NAMES + (zone_num * const.STATE_ZONE_NAME_LENGTH)
             name = bytes(
                 data[name_start : name_start + const.STATE_ZONE_NAME_LENGTH]
-            ).decode("ascii", errors="ignore").strip()
+            ).decode("ascii", errors="ignore").replace("\x00", " ").strip()
 
             group_byte = data[const.OFFSET_GROUP_DATA + zone_num]
             data_index = (group_byte >> 4) & 0x0F
