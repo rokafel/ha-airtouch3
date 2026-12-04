@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to AirTouch 3",
+        "description": "Enter the IP address of your AirTouch 3 device.",
+        "data": {
+          "host": "IP Address",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Local IP address (e.g., 192.168.1.100)",
+          "port": "TCP port (default 8899)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure AirTouch 3",
+        "description": "Update the connection details for your AirTouch 3 device.",
+        "data": {
+          "host": "IP Address",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect. Check the IP address and ensure the device is powered on.",
+      "no_state": "Connected but received no data. The device may be busy - try again.",
+      "different_device": "This IP belongs to a different AirTouch 3 device.",
+      "unknown": "An unexpected error occurred. Check the logs for details."
+    },
+    "abort": {
+      "already_configured": "This AirTouch 3 device is already configured.",
+      "reconfigure_successful": "Connection updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AirTouch 3 Options",
+        "description": "Configure how the integration behaves.",
+        "data": {
+          "scan_interval": "Poll interval (seconds)",
+          "include_sensors": "Create temperature and damper sensors"
+        },
+        "data_description": {
+          "scan_interval": "How often to poll the AirTouch 3 (10-300 seconds). Faster polling risks the unit locking up.",
+          "include_sensors": "Separate sensor entities for history graphs. Temperatures are also on the climate entities."
+        }
+      }
+    }
+  }
+}
